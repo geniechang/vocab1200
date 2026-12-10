@@ -91,7 +91,6 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-
 .cmp .row{display:flex;align-items:center;gap:24px}
 .cmp .k{width:56px;flex:none;font-size:14px;color:var(--mute)}
 .cmp .w{font:600 clamp(24px,4vw,36px)/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;overflow-wrap:anywhere}
-.tip{font-size:15px;color:var(--mute);margin:0}.tip b{color:var(--ink)}
 .act{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px max(4vw,16px) 32px;border-top:1.5px solid var(--line);flex-wrap:wrap}
 .act .say{font-size:15px;color:var(--mute)}
 .kb{display:none;flex-direction:column;gap:9px;padding:9px 4px calc(12px + env(safe-area-inset-bottom));background:var(--kb)}
@@ -458,10 +457,9 @@ function renderPractice() {
     const vt = ng ? verdict(ops, P.typed, w.w) : P.res === 'hint' ? '答對了！下次試試不用提示' : '答對了！';
     top = `<div class="res"><div class="verdict ${ng ? 'ng' : 'ok'}"><span class="dot">${ng ? I.xs : I.ok}</span>${vt}</div>
       <div class="big">${esc(w.w)}</div><div class="mean"><span>${esc(w.pos)}</span> ${esc(w.zh)}</div>${w.alt ? `<div class="alt">其他形式：<b>${esc(w.alt)}</b></div>` : ''}</div>`;
-    const tip = w.tip ? `<p class="tip">記憶小撇步：<b>${esc(w.tip)}</b></p>` : '';
     mid = ng ? `<div class="cmp">
         <div class="row"><span class="k">你寫的</span><span class="w">${ops.map(o => o.t === 'eq' ? esc(o.a) : o.t === 'del' ? '<span class="r">_</span>' : `<span class="r">${esc(o.a)}</span>`).join('')}</span></div>
-        <div class="row"><span class="k">正確</span><span class="w">${ops.map(o => o.t === 'eq' ? esc(o.b) : o.t === 'ins' ? '' : `<span class="g">${esc(o.b)}</span>`).join('')}</span></div>${tip}</div>` : tip;
+        <div class="row"><span class="k">正確</span><span class="w">${ops.map(o => o.t === 'eq' ? esc(o.b) : o.t === 'ins' ? '' : `<span class="g">${esc(o.b)}</span>`).join('')}</span></div></div>` : '';
     const last = S.i + 1 >= S.q.length;
     foot = `<div class="toolrow"><button class="btn" data-a="say">再聽一次 <span class="kk">Space</span></button>
       <span class="say hideM">${ng ? (P.requeued ? '已收進錯題本，這題 3 題後會再出現一次' : '已收進錯題本') : P.retry ? '這次拼對了，明天再複習一次' : ''}</span></div>
