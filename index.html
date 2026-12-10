@@ -15,7 +15,7 @@
    PICTURE: big letter slots; the one you are writing is highlighted
    COLOUR+TYPE: paper white / pen ink / highlighter yellow; Inter Tight, Noto Sans TC, JetBrains Mono
    LAYOUT: top bar, centred stage, bottom action bar; phone gets its own letter keyboard */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e8e8e8,#2e2e2e);--soft:light-dark(#f7f7f7,#1c1c1c);--key:light-dark(#fff,#2a2a2a);--kb:light-dark(#ececec,#0a0a0a);--hl:#F5F06A;--red:light-dark(#D7263D,#ff6b78);--green:light-dark(#1F8A4C,#45d08a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--ink2:light-dark(#3a3a3a,#d2d2d2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e8e8e8,#2e2e2e);--soft:light-dark(#f7f7f7,#1c1c1c);--key:light-dark(#fff,#2a2a2a);--kb:light-dark(#ececec,#0a0a0a);--hl:#F5F06A;--red:light-dark(#D7263D,#ff6b78);--green:light-dark(#1F8A4C,#45d08a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -54,18 +54,22 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-
 .play:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--hl)}
 .play.on{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:6px 6px 0 var(--hl),0 0 0 12px color-mix(in srgb,var(--hl) 40%,transparent)}}
-.ask{font-size:28px;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.word-zh{font-size:52px;font-weight:700;line-height:60px;margin:0}
+.word-zh.long{font-size:40px;line-height:48px}
+.word-zh.hid{font-size:20px;line-height:28px;font-weight:500;color:var(--mute)}
+.word-pos{font:16px/20px "Inter Tight",sans-serif;color:var(--mute);margin:2px 0 0}
 .chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chip{font:600 13px/1 "JetBrains Mono",monospace;padding:0 12px;min-height:36px;border-radius:999px;border:1.5px solid var(--line)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hintk{font-size:14px;color:var(--mute);padding-left:6px}
-.sent{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:920px}
+.sent{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:920px}
 .sent .lab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--mute);min-height:36px;padding:0 10px;border-radius:999px}
 .sent .lab svg{width:18px;height:18px}
-.sent .en{font-size:clamp(20px,3vw,32px);font-weight:500;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.sent .en{font-size:22px;font-weight:400;line-height:30px;color:var(--ink2);text-wrap:balance}
 .sent .en b{font-weight:800;background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
 .blank{color:var(--mute);opacity:.55}
-.sent .zh{font-size:17px;color:var(--mute)}
+.sent .zh{font-size:15px;color:var(--mute)}
 .slots{--s:min(72px,calc((100vw - 32px) / (var(--n) * 1.17)));display:flex;gap:calc(var(--s) * .17);justify-content:center}
 .slot{width:var(--s);height:calc(var(--s) * 1.33);border-bottom:calc(var(--s) * .05 + 1px) solid var(--line);display:flex;align-items:flex-end;justify-content:center;font:600 calc(var(--s) * .82)/1.15 "JetBrains Mono",monospace;padding-bottom:calc(var(--s) * .05);cursor:text}
 .slot.f{border-color:var(--ink)}
@@ -99,12 +103,14 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-
 .key:active{background:var(--hl);color:#111}
 .key.w{flex:0 0 54px;max-width:none;background:var(--line)}
 @media (pointer:coarse),(max-width:720px){
-  .kb{display:flex}.kk,.hintk,.ask,.hideM{display:none}
+  .kb{display:flex}.kk,.hintk,.hideM{display:none}
   .prac .top{padding:14px 16px}.prac .logo,.prog .lbl{display:none}
   .stage{justify-content:flex-start;gap:24px;padding-top:12px}
-  .listen{flex-direction:column;gap:14px;text-align:center}
-  .play{width:88px;height:88px;box-shadow:5px 5px 0 var(--hl)}
-  .chips{justify-content:center}
+  .listen{gap:20px}
+  .play{width:80px;height:80px;box-shadow:5px 5px 0 var(--hl)}
+  .info{gap:10px}.word-zh{font-size:40px;line-height:46px}.word-zh.long{font-size:28px;line-height:36px}.word-zh.hid{font-size:17px;line-height:24px}.word-pos{font-size:15px}
+  .sent .en{font-size:17px;line-height:24px}.sent .zh{font-size:13px}
+  .chips{justify-content:flex-start}
   .act{border-top:0;padding:8px 16px 12px}
   .btn{min-height:44px;font-size:15px;padding:0 14px}
   .btn.pri{min-height:48px;font-size:16px;padding:0 22px}
@@ -209,6 +215,8 @@ const rec = id => D.words[id];
 const learned = w => (rec(w.id)?.box || 0) >= 1;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const plain = s => s.replace(/\[(.+?)\]/g, '$1');
+const POS = { 'n.': '名詞', 'v.': '動詞', 'adj.': '形容詞', 'adv.': '副詞', 'prep.': '介系詞', 'conj.': '連接詞', 'pron.': '代名詞', 'art.': '冠詞', 'aux.': '助動詞', 'int.': '感嘆詞', 'num.': '數詞', 'phr.': '片語', 'abbr.': '縮寫' };
+const posLabel = p => POS[p] ? `${p} ${POS[p]}` : p;
 let toastT;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
 
@@ -445,9 +453,10 @@ function renderPractice() {
   let top, mid, foot;
   if (askP) {
     top = `<div class="listen"><button class="play" data-a="say" aria-label="再播一次單字">${I.spk}</button>
-      <div><p class="ask">聽聽看，拼出這個字</p><div class="chips">${rates}<span class="hintk">空白鍵 重播</span></div></div></div>`;
+      <div class="info"><div><p class="word-zh${D.set.hideZh ? ' hid' : w.zh.length > 5 ? ' long' : ''}">${D.set.hideZh ? '中文已隱藏' : esc(w.zh)}</p><p class="word-pos">${esc(posLabel(w.pos))}</p></div>
+      <div class="chips">${rates}<span class="hintk">空白鍵 重播</span></div></div></div>`;
     mid = `<div><div class="slots" id="slots" style="--n:${P.slots.length}"></div>
-      <div class="meta"><b>${letters}</b> 個字母 · ${esc(w.pos)}${/[A-Z]/.test(w.w) ? ' · 有大寫字母' : ''}</div><div class="note" id="note" aria-live="polite"></div></div>`;
+      <div class="meta">聽音拼出這個字 · <b>${letters}</b> 個字母${/[A-Z]/.test(w.w) ? ' · 有大寫字母' : ''}</div><div class="note" id="note" aria-live="polite"></div></div>`;
     foot = `<div class="toolrow"><button class="btn" data-a="hint">給我一個字母 <span class="kk">?</span></button>
       <button class="btn hideM" data-a="zh">${D.set.hideZh ? '顯示中文' : '隱藏中文'} <span class="kk">Tab</span></button>
       <button class="link" data-a="skip">跳過這題</button></div>
